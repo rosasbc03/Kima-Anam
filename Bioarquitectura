@@ -12,7 +12,7 @@ import { Leaf, Home, TreePine, Sun } from "lucide-react";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
-export default function Page() {
+export default function BioArquitectura() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const images = [
@@ -36,7 +36,7 @@ export default function Page() {
     <div className="min-h-screen bg-gradient-to-b from-green-50 to-white text-gray-800">
       {/* Header */}
       <header className="flex items-center justify-between p-6 shadow-md bg-white sticky top-0 z-50">
-        <h1 className="text-2xl font-bold text-green-700">K’IMKĀ ANAM</h1>
+        <h1 className="text-2xl font-bold text-green-700">K’IMKĀ  ANAM</h1>
         <nav className="flex gap-6 text-gray-600 font-medium">
           <a href="#inicio" className="hover:text-green-700">Inicio</a>
           <a href="#principios" className="hover:text-green-700">Principios</a>
@@ -47,7 +47,7 @@ export default function Page() {
         </nav>
       </header>
 
-      {/* Hero */}
+      {/* Hero Section */}
       <section id="inicio" className="text-center py-20 px-6">
         <motion.h2
           initial={{ opacity: 0, y: 50 }}
@@ -113,7 +113,7 @@ export default function Page() {
             <img src="https://source.unsplash.com/800x600/?eco-house" alt="Casa ecológica" className="w-full h-60 object-cover" />
             <CardContent className="p-6">
               <h4 className="font-bold text-xl mb-2">Cabañas Paraiso</h4>
-              <p className="text-gray-600">Proyecto realizado para un hotel en la costa de Puerto Escondido Oaxaca.</p>
+              <p className="text-gray-600">Proyecto realiazado para un hotel en la costa de Puerto Escondido Oaxaca.</p>
             </CardContent>
           </Card>
           <Card className="overflow-hidden rounded-2xl shadow-lg">
@@ -126,7 +126,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Galería con Lightbox */}
+      {/* Galería */}
       <section id="galeria" className="py-16 px-6 bg-green-50">
         <h3 className="text-3xl font-semibold text-center text-green-800 mb-12">
           Galería de Proyectos
@@ -142,6 +142,8 @@ export default function Page() {
             />
           ))}
         </div>
+
+        {/* Lightbox */}
         {lightboxIndex !== null && (
           <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
             <button className="absolute top-6 right-6 text-white text-3xl" onClick={() => setLightboxIndex(null)}>✕</button>
@@ -151,6 +153,55 @@ export default function Page() {
           </div>
         )}
       </section>
+
+      {/* Blog */}
+      <section id="blog" className="py-16 px-6">
+        <h3 className="text-3xl font-semibold text-center text-green-800 mb-12">
+          Blog de BioArquitectura
+        </h3>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <Card className="overflow-hidden rounded-2xl shadow-lg">
+            <img src="https://source.unsplash.com/800x600/?sustainable-materials" alt="Materiales sostenibles" className="w-full h-48 object-cover" />
+            <CardContent className="p-6">
+              <h4 className="font-bold text-lg mb-2">Materiales sostenibles</h4>
+              <p className="text-gray-600">Descubre los nuevos materiales ecológicos que están revolucionando la construcción.</p>
+              <Button variant="outline" className="mt-4">Leer más</Button>
+            </CardContent>
+          </Card>
+          <Card className="overflow-hidden rounded-2xl shadow-lg">
+            <img src="https://source.unsplash.com/800x600/?bioclimatic-design" alt="Diseño bioclimático" className="w-full h-48 object-cover" />
+            <CardContent className="p-6">
+              <h4 className="font-bold text-lg mb-2">Diseño bioclimático</h4>
+              <p className="text-gray-600">Cómo aprovechar el clima y la orientación para crear espacios confortables y eficientes.</p>
+              <Button variant="outline" className="mt-4">Leer más</Button>
+            </CardContent>
+          </Card>
+          <Card className="overflow-hidden rounded-2xl shadow-lg">
+            <img src="https://source.unsplash.com/800x600/?green-roof" alt="Techos verdes" className="w-full h-48 object-cover" />
+            <CardContent className="p-6">
+              <h4 className="font-bold text-lg mb-2">Techos verdes</h4>
+              <p className="text-gray-600">Los beneficios ambientales y sociales de implementar techos verdes en la ciudad.</p>
+              <Button variant="outline" className="mt-4">Leer más</Button>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Contacto */}
+      <section id="contacto" className="py-16 px-6 bg-green-50">
+        <h3 className="text-3xl font-semibold text-center text-green-800 mb-8">Contáctanos</h3>
+        <form className="max-w-3xl mx-auto grid gap-6">
+          <input type="text" placeholder="Nombre" className="border rounded-xl p-4 w-full focus:outline-none focus:ring-2 focus:ring-green-600" />
+          <input type="email" placeholder="Correo" className="border rounded-xl p-4 w-full focus:outline-none focus:ring-2 focus:ring-green-600" />
+          <textarea placeholder="Mensaje" rows="5" className="border rounded-xl p-4 w-full focus:outline-none focus:ring-2 focus:ring-green-600"></textarea>
+          <Button className="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-2xl shadow-lg">Enviar</Button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-6 bg-white shadow-inner text-gray-500">
+        <p>© 2025 BioArquitectura | Diseñado con sostenibilidad en mente 🌿</p>
+      </footer>
     </div>
   );
 }
