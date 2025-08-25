@@ -4,3 +4,153 @@ git commit -m "Primera versión BioArquitectura"
 git branch -M main
 git remote add origin https://github.com/rosasbc03/bioarquitectura.git
 git push -u origin main
+"use client";
+
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Leaf, Home, TreePine, Sun } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
+
+export default function Page() {
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const images = [
+    { src: "https://source.unsplash.com/600x400/?sustainable-house", alt: "Proyecto 1" },
+    { src: "https://source.unsplash.com/600x400/?eco-building", alt: "Proyecto 2" },
+    { src: "https://source.unsplash.com/600x400/?bamboo-house", alt: "Proyecto 3" },
+    { src: "https://source.unsplash.com/600x400/?green-architecture", alt: "Proyecto 4" },
+    { src: "https://source.unsplash.com/600x400/?eco-village", alt: "Proyecto 5" },
+    { src: "https://source.unsplash.com/600x400/?sustainable-design", alt: "Proyecto 6" },
+  ];
+
+  const handlePrev = () => {
+    setLightboxIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setLightboxIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white text-gray-800">
+      {/* Header */}
+      <header className="flex items-center justify-between p-6 shadow-md bg-white sticky top-0 z-50">
+        <h1 className="text-2xl font-bold text-green-700">K’IMKĀ ANAM</h1>
+        <nav className="flex gap-6 text-gray-600 font-medium">
+          <a href="#inicio" className="hover:text-green-700">Inicio</a>
+          <a href="#principios" className="hover:text-green-700">Principios</a>
+          <a href="#proyectos" className="hover:text-green-700">Proyectos</a>
+          <a href="#galeria" className="hover:text-green-700">Galería</a>
+          <a href="#blog" className="hover:text-green-700">Blog</a>
+          <a href="#contacto" className="hover:text-green-700">Contacto</a>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section id="inicio" className="text-center py-20 px-6">
+        <motion.h2
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl md:text-6xl font-bold text-green-800 mb-4"
+        >
+          Construyendo un futuro sostenible
+        </motion.h2>
+        <p className="max-w-2xl mx-auto text-lg text-gray-600">
+          La bioarquitectura integra la naturaleza, el diseño y la tecnología para crear
+          espacios sostenibles que respeten el medio ambiente y mejoren la calidad de vida.
+        </p>
+        <Button className="mt-8 bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-2xl shadow-lg">
+          Conoce más
+        </Button>
+      </section>
+
+      {/* Principios */}
+      <section id="principios" className="py-16 px-6 bg-green-50">
+        <h3 className="text-3xl font-semibold text-center text-green-800 mb-12">
+          Principios de la BioArquitectura
+        </h3>
+        <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="text-center p-6">
+              <Leaf className="w-12 h-12 text-green-700 mx-auto mb-4" />
+              <h4 className="font-bold text-lg mb-2">Sustentabilidad</h4>
+              <p className="text-gray-600">Uso responsable de los recursos naturales y energías renovables.</p>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="text-center p-6">
+              <Home className="w-12 h-12 text-green-700 mx-auto mb-4" />
+              <h4 className="font-bold text-lg mb-2">Confort</h4>
+              <p className="text-gray-600">Espacios diseñados para el bienestar físico y emocional de sus habitantes.</p>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="text-center p-6">
+              <TreePine className="w-12 h-12 text-green-700 mx-auto mb-4" />
+              <h4 className="font-bold text-lg mb-2">Integración</h4>
+              <p className="text-gray-600">Diseños que se adaptan al entorno natural y cultural de cada lugar.</p>
+            </CardContent>
+          </Card>
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="text-center p-6">
+              <Sun className="w-12 h-12 text-green-700 mx-auto mb-4" />
+              <h4 className="font-bold text-lg mb-2">Eficiencia</h4>
+              <p className="text-gray-600">Optimización del consumo energético y aprovechamiento de la luz natural.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Proyectos */}
+      <section id="proyectos" className="py-16 px-6">
+        <h3 className="text-3xl font-semibold text-center text-green-800 mb-12">
+          Proyectos Destacados
+        </h3>
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          <Card className="overflow-hidden rounded-2xl shadow-lg">
+            <img src="https://source.unsplash.com/800x600/?eco-house" alt="Casa ecológica" className="w-full h-60 object-cover" />
+            <CardContent className="p-6">
+              <h4 className="font-bold text-xl mb-2">Cabañas Paraiso</h4>
+              <p className="text-gray-600">Proyecto realizado para un hotel en la costa de Puerto Escondido Oaxaca.</p>
+            </CardContent>
+          </Card>
+          <Card className="overflow-hidden rounded-2xl shadow-lg">
+            <img src="https://source.unsplash.com/800x600/?green-building" alt="Edificio verde" className="w-full h-60 object-cover" />
+            <CardContent className="p-6">
+              <h4 className="font-bold text-xl mb-2">Edificio Verde</h4>
+              <p className="text-gray-600">Espacio corporativo diseñado para reducir al mínimo la huella ambiental.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Galería con Lightbox */}
+      <section id="galeria" className="py-16 px-6 bg-green-50">
+        <h3 className="text-3xl font-semibold text-center text-green-800 mb-12">
+          Galería de Proyectos
+        </h3>
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {images.map((img, idx) => (
+            <img
+              key={idx}
+              src={img.src}
+              alt={img.alt}
+              className="w-full h-60 object-cover rounded-2xl shadow-md cursor-pointer hover:opacity-80"
+              onClick={() => setLightboxIndex(idx)}
+            />
+          ))}
+        </div>
+        {lightboxIndex !== null && (
+          <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+            <button className="absolute top-6 right-6 text-white text-3xl" onClick={() => setLightboxIndex(null)}>✕</button>
+            <button className="absolute left-6 text-white text-3xl" onClick={handlePrev}>❮</button>
+            <img src={images[lightboxIndex].src} alt={images[lightboxIndex].alt} className="max-h-[90%] max-w-[90%] rounded-2xl shadow-lg" />
+            <button className="absolute right-6 text-white text-3xl" onClick={handleNext}>❯</button>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
